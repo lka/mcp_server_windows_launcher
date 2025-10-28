@@ -7,7 +7,7 @@ name = "mcp-server-windows-launcher"
 version = "0.1.0"
 description = "MCP Server plugin to launch Windows applications (e.g. open files in Edge)"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [ { name = "lka", email = "ID+lka@users.noreply.github.com" } ]
 keywords = ["mcp", "windows", "launcher", "edge"]
