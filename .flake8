@@ -1,0 +1,45 @@
+[flake8]
+# Kompatibilität mit Black
+max-line-length = 100
+extend-ignore = E203,W503,D105,D107,D203,D213,D400,D401,D404,E226,E731
+
+# Docstring-Stil: RST/Sphinx für bessere Dokumentations-Integration
+docstring-convention = google
+
+# Quote-Stil: doppelte Anführungszeichen bevorzugen (konsistent mit Docstrings)
+inline-quotes = double
+multiline-quotes = double
+docstring-quotes = double
+avoid-escape = True
+
+# Python-Style
+max-complexity = 12
+statistics = True
+count = True
+
+# Ausgeschlossene Dateien/Ordner
+exclude = 
+    .git,
+    __pycache__,
+    .venv,
+    build,
+    dist,
+    .eggs,
+    src/venv,
+    .mypy_cache,
+    .pytest_cache
+
+# Spezielle pro-Datei-Einstellungen
+per-file-ignores =
+    # Tests erlauben print() und lange Zeilen
+    tests/*:T201,E501
+    # __init__.py erlaubt leere Imports
+    __init__.py:F401
+
+# Docstring-Checks
+# D100: Missing docstring in public module
+# D101: Missing docstring in public class
+# D102: Missing docstring in public method
+# D103: Missing docstring in public function
+# D104: Missing docstring in public package
+select = C,E,F,W,B,B9,D
