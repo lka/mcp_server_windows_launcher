@@ -24,6 +24,21 @@ pip install mcp-server-windows-launcher
 pip install git+https://github.com/username/mcp-server-windows-launcher.git
 ```
 
+
+### Verwendung
+
+Nach der Installation können Sie den Server auf zwei Arten starten:
+
+1. **Direkt über die Kommandozeile:**
+  ```powershell
+  mcp-server-windows-launcher
+  ```
+   
+2. **Als Python-Modul:**
+  ```powershell
+  python -m mcp_server_windows_launcher.server
+  ```
+
 ### Claude Desktop Konfiguration
 
 1. Öffnen Sie die Claude Desktop Konfigurationsdatei:
@@ -35,8 +50,7 @@ pip install git+https://github.com/username/mcp-server-windows-launcher.git
 {
   "mcpServers": {
     "windows-launcher": {
-      "command": "python",
-      "args": ["-m", "mcp_server_windows_launcher.server"]
+      "command": "mcp-server-windows-launcher"
     }
   }
 }
