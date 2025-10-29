@@ -47,7 +47,12 @@ def ensure_absolute_path(file_path: str) -> str:
     Returns:
         str: Absoluter Pfad zur Datei
     """
-    return os.path.abspath(file_path) if not os.path.isabs(file_path) else file_path
+    if os.path.isabs(file_path):
+        return file_path
+
+    # Wenn IMAGE_SELECTOR_WORKING_DIR gesetzt ist, verwende diesen als Basis
+    base_dir = os.environ.get("IMAGE_SELECTOR_WORKING_DIR", os.getcwd())
+    return os.path.join(base_dir, file_path)
 
 
 async def open_in_edge(file_paths: list[str], new_window: bool = False) -> list[str]:
